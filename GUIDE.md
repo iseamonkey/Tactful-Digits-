@@ -56,7 +56,7 @@ Do this once and the rest of the guide will make sense.
 - **Tempo.** Drag it, or tap it four times in time with something. *Use it when:* you have a song in your head and don't know its speed. Tap along.
 - **Time.** The time signature: 4/4, 3/4, 6/8, 7/8 and others, grouped as In fours, In threes, Rolling and Odd, or build your own. Loops are refitted bar by bar and nothing is lost if you switch back. *Use it when:* you want a waltz, or the sway of 6/8. <!--go:sheet.sig-->
 - **Metronome.** A click while you play. *Use it when:* there are no drums yet.
-- **Position.** Where you are, in bars and beats, and whether a loop or the song is playing.
+- **Position.** Where you are, in bars and beats, and whether a loop, one repeating bar or the song is playing. Tap it to go back to the start.
 - **Microphone** (white). Records your voice, straight away, from anywhere in the app. See chapter 8.
 - **Record** (red). Writes what you play and move into the loop. See chapter 4.
 - **Play and Stop.**
@@ -82,7 +82,7 @@ Each track shows its loop drawing itself as it plays, and its level.
 - **Timing: play early or late.** Moves the whole track by a few thousandths of a second. *Use it when:* a beat feels stiff. A snare or bass slightly late feels relaxed; hats slightly early feel urgent.
 - **Move up** and **Move down.**
 - **Turn this loop into a recording.** You get the loop back as sound, effects included, on a new track. *Use it when:* you want to chop, reverse, stretch or scratch something you made with notes. A chord loop turned into a recording and chopped onto pads is a classic hip-hop trick.
-- **Instrument.** Changes the kind of instrument and keeps the notes.
+- **Instrument.** Changes the kind of instrument and keeps the notes. (Swapping between drums and a tuned instrument starts the loops again, because the notes mean different things.)
 
 ### The line at the bottom
 
@@ -110,7 +110,9 @@ If nothing is recording, nothing you move is written down. It only changes what 
 ### The strip under the instrument
 
 - **A, B, C…** Different loops for the same track. *Use it when:* the verse is done and you want a chorus: tap B and start again without losing A.
-- **The bars.** Your loop, bar by bar. Tap bar 2 and only bar 2 plays, records, clears and changes. Slide across for several bars. Tap it again for the whole loop. *Use it when:* three bars are perfect and the fourth is not.
+- **The timeline** (the picture of your loop). Tap anywhere on it to go straight there; playing carries on from that point through every bar. When stopped, a tap sets where playing will start. *Use it when:* you want to hear how bar 3 leads into bar 4.
+- **All, 1, 2, 3, 4…** Which bars you are working on. Choose bar 2 and Idea, Vary, Clear, Keep and Record change only bar 2. Slide across for several bars. **All** goes back to the whole loop. Choosing a bar does not change what you hear. *Use it when:* three bars are perfect and the fourth is not.
+- **Repeat** (two circling arrows, beside a chosen bar). Plays only the chosen bars, round and round. Tap it again to hear everything. Record does this by itself while a bar is chosen. *Use it when:* you are practising or fixing one bar.
 - **Copy to all** (appears when one bar is picked; in Notes it is **Copy to all bars**). Repeats that bar, moved to fit each chord. *Use it when:* you have one good bar of bass and want four.
 - **Length** (such as "4 bars"). *Use it when:* a tune needs room to answer itself. Let drums repeat every 2 bars while the tune takes 8.
 
@@ -257,7 +259,7 @@ When the song plays out of the speaker, the mic hears it too. New takes have it 
 
 ### Fixing and shaping a take
 
-Tap a take to select it, or drag it to move it.
+Tap a take to select it, or drag it to move it. Tap the numbers along the top, or any empty place, to go to that point; playing carries on from there. **All, 1, 2, 3, 4** and **Repeat** work as they do on the Play page.
 
 - **Trim.** Shows the whole recording with a handle at each end. **Cut the silence off both ends**, nudge **Earlier** or **Later**, **Hear it**, or **Bring back everything**. Nothing you trim is ever lost. *Use it when:* there is a cough at the start.
 - **Cut.** Scissors: tap a take anywhere and it is cut there. *Use it when:* one word is good and the next is not.
@@ -298,11 +300,13 @@ There are 41. You play them with a finger, like instruments.
 2. **As a layer.** Tap **Effects** on the Play page (or a family on the Voice track), choose one and touch the big shape. It sounds while your finger is down. With **Record** on, each touch becomes a layer. With Record off, tap **Keep that** to save what you just did. *Use it when:* only one word should echo. <!--go:do.fx-->
 3. **Over everything.** Choose **Every track** and the layer goes on the Effects track, covering the whole mix. *Use it when:* the whole song should sink under water before the chorus. <!--go:kind.fx-->
 
-**While I touch** or **Stays on** decides what happens when you lift your finger. **Lay it over everything here** covers the whole loop or song in one tap. **Fine controls** has every setting as a slider, including **Mix**, which is how much of the plain sound is left. **Leave it on all the time** turns a layer into an always-on effect.
+**While I touch** or **Stays on** decides what happens when you lift your finger. **Lay it over everything here** covers the whole loop or song in one tap. If you have chosen a bar, it covers just that one.
+
+**Choosing bars.** Above the timeline are the same **All, 1, 2, 3, 4** and **Repeat** buttons as on the Play page. *Try:* choose bar 4, lay an echo over it, and leave the other three clean. **Fine controls** has every setting as a slider, including **Mix**, which is how much of the plain sound is left. **Leave it on all the time** turns a layer into an always-on effect.
 
 ### Layers are like takes
 
-They sit under the notes. Drag one to move it. Pull its ends to trim it. Choose **Ends stretch** to play its moves slower or faster, cut it, **Duplicate** it, **Mute** it or make it **Whole length**.
+They sit under the notes. Drag one to move it. Pull its ends to trim it. Choose **Ends stretch** to play its moves slower or faster, cut it, **Duplicate** it, **Mute** it, or put it everywhere: **Copy to all bars** repeats it in each bar, and **Whole length** makes it one long layer. Tap the numbers along the top of the timeline, or any empty place in it, to go there.
 
 **Reshape** shows each recorded move as a line you can redraw with a finger, or change with **Smooth**, **Flip**, **Fade in**, **Fade out** and **Clear**. *Use it when:* the filter opened a bar too soon. Fix the line rather than doing it again.
 
@@ -436,7 +440,7 @@ Go here when something is nearly right.
   - **Repeats.** Turns one note into a quick roll. Good on the last hat before a chorus.
   - **Any sound control**, drawn through the loop.
 - **More.** **Tidy timing** and **Loosen timing**; **Half speed** and **Double speed**; **Reverse**; **Shift earlier** and **Shift later**; **Octave** and **Step** up and down; **Make chords** (stacks harmony on each note); **Hold together** (joins each note to the next); **Clear loop**; and the loop's **Length**. *Try:* Half speed on a tune for the breakdown.
-- **Bars**, **Copy to all bars**, **Idea**, **Vary**, **Beats**, **Progressions** and **Rhythm** are here too, so you don't have to go back.
+- **The bar buttons, Repeat and the timeline**, **Copy to all bars**, **Idea**, **Vary**, **Beats**, **Progressions** and **Rhythm** are here too, so you don't have to go back.
 
 ## 13. Loops: trying things together
 <!--go:view.loops-->
@@ -524,7 +528,8 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 
 - **I can't hear anything.** Check the iPad's volume and silent switch, M on the track, and S on any other track. Touch the screen once: iPads pause sound until you do.
 - **I moved something and it didn't record.** Record was off. That is on purpose: only the red button, or Keep, writes things down.
-- **Only one bar is playing.** A bar is picked in the strip. Tap it again.
+- **Only one bar is playing.** Repeat is on. Tap Repeat, or All, or anywhere else on the timeline.
+- **Idea or Clear only changed one bar.** A bar is chosen. Tap All first.
 - **My other tracks changed when I changed the chords.** Move other tracks too is on (orange). Turn it off.
 - **My voice lands late.** Mic and files, Line up the mic. Do it once.
 - **I can hear the song inside my voice take.** Clean up, or headphones next time.
