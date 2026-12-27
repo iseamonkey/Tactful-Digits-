@@ -1,0 +1,1 @@
+clang --target=wasm32 -O2 -ffast-math -fno-finite-math-only  -mbulk-memory -nostdlib -fno-builtin-memset -fno-builtin-memcpy -Wall -Wno-unused-function -Wno-unused-variable -Wno-misleading-indentation -Wno-unused-but-set-variable -Wl,--no-entry -Wl,--initial-memory=33554432 -Wl,--max-memory=1073741824 -Wl,-z,stack-size=65536 -o e.wasm main.c "$@"
