@@ -3,11 +3,11 @@ enum{VESSEL,MOON,STRING,SKETCH,GRAIN,SKINS,PIPES,SWARM,TAPE,BREATH,STRUCK,THROAT
 // Shared controls sit from 100 on
 enum{CUT=100,RES,FENV,ATT,DEC,SUS,REL,LRATE,LPIT,LCUT,LAMP,MONO,GLIDE,FTYPE,DRV,LSH};
 typedef struct{f32 l[CH],r[CH];}Buf;
-typedef struct{int type,used,quiet;f32 p[128];Wave w[2];f32 vol,pan,room,echo,on,aut,tv,tp,tr,te,ton,ta,kv,ka;f32 peak;int smps[8],lastOpen;Buf b;int nfx;short fx[40];int bad;f32 gl,gr;}Trk;
+typedef struct{int type,used,quiet;f32 p[128];Wave w[2];f32 vol,pan,room,echo,on,aut,tv,tp,tr,te,ton,ta,kv,ka;f32 peak;int smps[8],lastOpen;Buf b;int nfx;short fx[40];int bad;f32 gl,gr;int up;}Trk;
 static Trk tk[NT];
 typedef struct{f64 p;f32 r,g1,g2;int k,n;}Gr;
 typedef struct{int on,type,trk,id,n,ch,fresh,note;u32 age;f32 vel,f,peak,env,gain;int stage;f32 ea,sT;f32 fe,feT,fek;int fst;f32 ph[24];f32 lph,lv,lrn;f32 bd,bdT,ex_,exT,gl,glk,det;S2 s1[2],s2[2];Lad ld[2];
-  f32 a[16];int i[8];f64 q;f64 len,off;Smp*s;int sid;Gr gr[24];f32*buf;f32 x[8];f32 lvl;f32 sm[8];}V;
+  f32 a[16];int i[8];f64 q;f64 len,off;Smp*s;int sid;Gr gr[24];f32*buf;f32 x[8];f32 lvl;f32 sm[8];int out;}V;
 static V vv[NV];static u32 ageN;static f32*vbuf[NV];
 static f32 kickT=9;                       // time since the last kick, for effects that duck to it
 static f32 xx[8];                         // extras for the next note
@@ -17,12 +17,15 @@ static f32 nz_[8192];static u32 nzi;I f32 nz(){return nz_[(nzi++)&8191];}
 // Drum kits: kick, drop, length, snare, noise colour, hat pitch, hat length, dirt, click, second kick tone, snare ring, family
 static const f32 KIT[10][12]={{48,110,.5,185,2200,1,1,.15,1,0,.13,0},{54,260,.26,230,3200,1.15,.75,.5,1,0,.13,0},{62,170,.2,330,4800,1.5,.6,.1,1,0,.13,0},{50,150,.22,170,1400,.7,.8,.7,1,0,.13,0},{70,60,.34,260,1100,.5,.5,.2,1,0,.13,0},{44,420,.75,205,5200,1.9,.55,.85,1,0,.13,0},
  {41,90,1.35,178,4200,1.25,.85,.05,.35,0,.16,1},{52,330,.42,196,3600,1.6,1.1,.35,1.6,0,.17,2},{57,140,.2,212,1900,.85,.7,.45,.8,0,.1,3},{84,48,.3,168,2600,2.3,.4,.05,.6,0,.22,4}};
+// The rest of each kit, against the first one: hat pitch, hiss, metal, open length, clap pitch and length, tom pitch and length, rim pitch and length, shaker pitch and length, snare hiss and length
+static const f32 KX[10][14]={{1,1,1,1,1,1,1,1,1,1,1,1,1,1},{1.15f,.6f,1.5f,1.3f,.8f,1.8f,.85f,1.3f,.8f,1.6f,.8f,1.4f,1.3f,1.4f},{1.5f,.35f,1.9f,.6f,1.6f,.6f,1.7f,.6f,1.7f,.7f,1.5f,.6f,.7f,.6f},{.6f,1.7f,.35f,.7f,.62f,1.2f,.9f,.8f,.65f,1,.55f,1.3f,1.25f,.8f},{.5f,.5f,.6f,.45f,.55f,.5f,1.35f,.7f,.5f,1.8f,.6f,.7f,.35f,.5f},{1.7f,.12f,2.3f,.8f,1.9f,.45f,1.2f,1.1f,2.1f,.5f,1.7f,.5f,1.1f,1.2f},
+ {1.1f,.35f,1.3f,1.7f,1.05f,2,.8f,1.9f,1.15f,.9f,1.3f,1.1f,.8f,.9f},{1.2f,1.5f,.9f,1.5f,1.2f,1.4f,.95f,1.2f,1.35f,1.2f,1.1f,.9f,1.4f,1.15f},{.5f,1.2f,.5f,.5f,.7f,.9f,.75f,.9f,.6f,.8f,.5f,.9f,.9f,.7f},{.8f,1.8f,.15f,.6f,.9f,.35f,1.9f,.8f,.45f,1.4f,.9f,1.5f,.3f,.5f}};
 static int nvMax=NV;
 static V*valloc(int trk){V*b=0;f32 bs=1e9;for(int i=0;i<nvMax;i++){V*v=&vv[i];if(!v->on)return v;f32 s=v->type==TAPE?1e6f:(v->stage==3?0:10)+v->lvl*(v->stage==3?1:5)+(v->ch?100:0)-(ageN-v->age)*1e-4f;if(s<bs){bs=s;b=v;}}return b;}
 I f32 envpeak(f32 v){return(.25f+.75f*v)*.34f;}
 // Modes for struck things: bar, marimba, bell, glass, gong
 static const f32 MR[5][16]={{1,2.756,5.404,8.933,13.344,18.638,24.81,31.87,2.01,4.11,7.02,10.9,15.8,21.6,28.2,35.1},{1,3.932,9.538,16.688,2.02,5.9,11.9,20.1,3.1,7.4,14.2,23,1.5,4.9,8.8,18.2},{.5,1,1.183,1.506,2,2.514,2.662,3.011,4.166,5.433,6.796,8.215,1.01,2.02,9.7,11.3},{1,2.32,4.25,6.63,9.38,12.22,15.5,19.1,1.007,2.34,4.28,6.7,3.2,5.4,8.1,11},{1,1.594,2.136,2.296,2.653,2.918,3.156,3.501,3.6,3.652,4.06,4.154,4.602,4.903,5.132,5.543}};
-static void note(int trk,int id,int n,f32 vel,int live,f32 det,f32 from){Trk*t=&tk[trk];if(!t->used||t->type==SILENT)return;V*v=valloc(trk);int k=v-vv;f32*bf=vbuf[k];if(!bf)bf=vbuf[k]=al(VB*4+1024);if(!bf)return;memset(v,0,sizeof(V));v->buf=bf;v->on=1;v->type=t->type;v->trk=trk;v->id=id;v->n=n;v->ch=live;v->fresh=1;v->age=++ageN;v->vel=vel;v->f=mtof(n);v->peak=envpeak(vel);v->det=det;v->gain=1;v->exT=v->ex_=.5f;
+static void note(int trk,int id,int n,f32 vel,int live,f32 det,f32 from){Trk*t=&tk[trk];if(!t->used||t->type==SILENT)return;V*v=valloc(trk);int k=v-vv;f32*bf=vbuf[k];if(!bf)bf=vbuf[k]=al(VB*4+1024);if(!bf)return;memset(v,0,sizeof(V));v->buf=bf;v->on=1;v->type=t->type;v->trk=trk;v->out=live>1&&(live>>1)<=NT?(live>>1)-1:trk;live&=1;v->id=id;v->n=n;v->ch=live;v->fresh=1;v->age=++ageN;v->vel=vel;v->f=mtof(n);v->peak=envpeak(vel);v->det=det;v->gain=1;v->exT=v->ex_=.5f;
   f32 g=P(GLIDE);if(g>.004f&&P(MONO)>.5f&&from!=0){v->gl=from;v->glk=g/3;}for(int i=0;i<8;i++)v->x[i]=xx[i];
   f32 f=v->f;switch(t->type){
   case VESSEL:for(int i=0;i<4;i++)v->ph[i]=i<2?rn():0;break;
@@ -40,29 +43,29 @@ static void note(int trk,int id,int n,f32 vel,int live,f32 det,f32 from){Trk*t=&
   case TAPE:v->sid=(int)xx[7];v->q=0;break;}
 }
 // Which drum, which kit, how hard, how bright
-static void drum(int trk,int id,int n,f32 vel,f32 col){Trk*t=&tk[trk];if(!t->used)return;V*v=valloc(trk);int k=v-vv;f32*bf=vbuf[k];if(!bf)bf=vbuf[k]=al(VB*4+1024);memset(v,0,sizeof(V));v->buf=bf;v->on=1;v->type=SKINS;v->trk=trk;v->id=id;v->n=n&7;n&=7;v->age=++ageN;v->vel=vel;f32*p=t->p+n*5;v->a[0]=pw2(p[0]/12);v->a[1]=p[1];v->a[2]=cl(p[2]+(col-.5f)*.8f,0,1);v->a[3]=p[3]*pw(vel,1.4f);v->a[4]=p[4];v->i[0]=(int)cl(t->p[40],0,9);v->a[5]=t->p[41];v->sid=t->smps[n];v->gain=1;v->q=0;v->peak=1;for(int i=0;i<8;i++)v->ph[i]=i<2?0:rn();
+static void drum(int trk,int id,int n,f32 vel,f32 col,int out){Trk*t=&tk[trk];if(!t->used)return;V*v=valloc(trk);int k=v-vv;f32*bf=vbuf[k];if(!bf)bf=vbuf[k]=al(VB*4+1024);memset(v,0,sizeof(V));v->buf=bf;v->on=1;v->type=SKINS;v->trk=trk;v->out=out>0&&out<=NT?out-1:trk;v->id=id;v->n=n&7;n&=7;v->age=++ageN;v->vel=vel;f32*p=t->p+n*5;v->a[0]=pw2(p[0]/12);v->a[1]=p[1];v->a[2]=cl(p[2]+(col-.5f)*.8f,0,1);v->a[3]=p[3]*pw(vel,1.4f);v->a[4]=p[4];v->i[0]=(int)cl(t->p[40],0,9);v->a[5]=t->p[41];v->sid=t->smps[n];v->gain=1;v->q=0;v->peak=1;for(int i=0;i<8;i++)v->ph[i]=i<2?0:rn();
   if(n==0)kickT=0;if(n==3||n==4)for(int i=0;i<NV;i++)if(vv[i].on&&&vv[i]!=v&&vv[i].trk==trk&&vv[i].type==SKINS&&vv[i].n==4)vv[i].stage=9;}
 I f32 sinph(f32*ph,f32 inc){f32 y=sn1(*ph);*ph+=inc;if(*ph>=1)*ph-=1;return y;}
 // exponential fall from f0 to f1 over `fall`, then steady
 I f32 fall(f32 f0,f32 f1,f32 fl_,f32 t){return t>=fl_?f1:f0*pw(f1/f0,t/fl_);}
 I f32 hit(f32 t,f32 at,f32 len){return t<at?t/at:ex(-(t-at)*5/len);}
-static void drumR(V*v,Trk*t,f32*L,f32*R,int n){const f32*K=KIT[v->i[0]];f32 tu=v->a[0],ln=v->a[1],to=v->a[2],pu=v->a[5];int fam=(int)K[11];f32 pan=v->a[4],gl=cs((pan+1)*PI*.25f)*1.41421f*v->a[3],gr=sn((pan+1)*PI*.25f)*1.41421f*v->a[3];f32 o[CH];memset(o,0,sizeof o);f32 T=v->q,dt=ISR,end=.3f;
+static void drumR(V*v,Trk*t,f32*L,f32*R,int n){const f32*K=KIT[v->i[0]],*X_=KX[v->i[0]];f32 tu=v->a[0],ln=v->a[1],to=v->a[2],pu=v->a[5];int fam=(int)K[11];f32 pan=v->a[4],gl=cs((pan+1)*PI*.25f)*1.41421f*v->a[3],gr=sn((pan+1)*PI*.25f)*1.41421f*v->a[3];f32 o[CH];memset(o,0,sizeof o);f32 T=v->q,dt=ISR,end=.3f;
   Smp*s=smp(v->sid);if(s){f32 rt=tu*s->sr*ISR,D=mn(s->len/s->sr/tu,2.5f*ln);SC c=svc(pw2(8+to*6.3f),.72f);for(int i=0;i<n;i++){f32 u=T+i*dt,e=.9f*(u>D*.7f?ex(-(u-D*.7f)/(D*.1f)):1)*mn(1,u*2000);o[i]=svlp(&v->s1[0],&c,srd(s,(v->q+i*dt)*SR*rt))*e;}end=D*1.3f;}
   else switch(v->n){
   case 0:{f32 len=K[2]*ln,f1=K[0]*tu,f0=(K[0]+K[1]*(.6f+pu))*tu,fa=.045f+.03f*(1-pu);if(fam==1)fa*=1.6f;SC c=svc(1200+to*4200,.8f);f32 ck=(.12f+.5f*to)*(.4f+pu)*K[8];for(int i=0;i<n;i++){f32 u=T+i*dt,y=sinph(&v->ph[0],fall(f0,f1,fa,u)*ISR)*hit(u,.001f,len*1.7f)*1.05f;if(K[7]>.3f)y+=sinph(&v->ph[1],fall(f1*2.2f,f1,.06f,u)*ISR)*hit(u,.001f,len*.6f)*K[7]*.35f;f32 d=1+K[7]*1.5f*pu;y=th(y*d)/mixf(1,th(d),.8f);y+=svbp(&v->s1[0],&c,nz())*hit(u,.0006f,.014f)*ck*2;if(fam==2)y+=svbp(&v->s1[1],&c,u<.004f?1:0)*.3f;o[i]=y;}end=len*2.4f;break;}
-  case 1:{f32 len=K[10]*ln,f1=K[3]*tu;SC c=svc(K[4]*(.5f+to)*tu,.8f),c2=svc(K[4]*.6f,1);for(int i=0;i<n;i++){f32 u=T+i*dt,fr=fall(f1*1.7f,f1,.03f,u);f32 y=(sinph(&v->ph[0],fr*ISR)+.35f*sinph(&v->ph[1],fr*1.83f*ISR))*hit(u,.0008f,len)*.5f*(1.2f-to*.6f);y+=svhp(&v->s1[0],&c,nz())*hit(u,.001f,.2f*ln*(fam==1?1.2f:1))*(.42f+.3f*to)+svbp(&v->s1[1],&c2,nz())*hit(u,.001f,.09f*ln)*.32f;if(fam==4)y=svbp(&v->s2[0],&c2,y)*2.2f+y*.3f;o[i]=th(y*1.15f);}end=.5f*ln;break;}
-  case 2:{SC c=svc((900+to*1400)*tu,1.3f);for(int i=0;i<n;i++){f32 u=T+i*dt,e=0;if(u<.011f)e=ex(-u/.004f);else if(u<.023f)e=ex(-(u-.011f)/.004f);else e=ex(-(u-.023f)/(.055f*ln*(fam==2?1.5f:1)));o[i]=svbp(&v->s1[0],&c,nz())*e*1.9f;}end=.55f*ln;break;}
-  case 3:case 4:{f32 len=(v->n==3?.055f:.34f)*ln*K[6];static const f32 M[6]={2,3.03f,4.16f,5.43f,6.79f,8.21f};SC c=svc(5200+to*4200,.9f),c2=svc(7200,.7f);for(int i=0;i<n;i++){f32 u=T+i*dt,y=0,e=hit(u,.0008f,len);for(int m=0;m<6;m++){f32 inc=125*K[5]*M[m]*tu*ISR;y+=rd(wlev(&W[3],inc),v->ph[2+m]);v->ph[2+m]+=inc;if(v->ph[2+m]>=1)v->ph[2+m]-=1;}y=svhp(&v->s1[0],&c,y)*.2f+svhp(&v->s1[1],&c2,nz())*.22f*(.5f+to);o[i]=y*e;}end=len*2.4f+.05f;break;}
-  case 5:{f32 len=.36f*ln*(fam==4?.6f:1);SC c=svc(700+to*900,1.2f);for(int i=0;i<n;i++){f32 u=T+i*dt,fr=fall((150+pu*60)*tu,92*tu,.12f,u)*(fam==4?2.1f:1);o[i]=(sinph(&v->ph[0],fr*ISR)+.18f*sinph(&v->ph[1],fr*1.51f*ISR)*(fam==4?2:1))*hit(u,.001f,len*1.6f)*.85f+svbp(&v->s1[0],&c,nz())*hit(u,.001f,.03f)*(.2f*to+.04f);}end=len*2.6f;break;}
-  case 6:{for(int i=0;i<n;i++){f32 u=T+i*dt,f=fall((1650+to*500)*tu,(800+to*300)*tu,.008f,u);o[i]=sinph(&v->ph[0],f*ISR)*hit(u,.0005f,.045f*ln)*.5f+sinph(&v->ph[1],480*tu*ISR)*hit(u,.0005f,.04f*ln)*.16f;}SC c=svc(420,.7f);for(int i=0;i<n;i++)o[i]=svhp(&v->s1[0],&c,th(o[i]*1.6f));end=.14f*ln+.05f;break;}
-  default:{SC c=svc((4800+to*3200)*tu,1.8f);for(int i=0;i<n;i++){f32 u=T+i*dt;o[i]=svbp(&v->s1[0],&c,nz())*hit(u,.018f,.07f*ln)*1.1f;}end=.2f*ln+.05f;}}
+  case 1:{f32 len=K[10]*ln,f1=K[3]*tu;SC c=svc(K[4]*(.5f+to)*tu,.8f),c2=svc(K[4]*.6f,1);for(int i=0;i<n;i++){f32 u=T+i*dt,fr=fall(f1*1.7f,f1,.03f,u);f32 y=(sinph(&v->ph[0],fr*ISR)+.35f*sinph(&v->ph[1],fr*1.83f*ISR))*hit(u,.0008f,len)*.5f*(1.2f-to*.6f);y+=svhp(&v->s1[0],&c,nz())*hit(u,.001f,.2f*ln*X_[13])*(.42f+.3f*to)*X_[12]+svbp(&v->s1[1],&c2,nz())*hit(u,.001f,.09f*ln)*.32f;if(fam==4)y=svbp(&v->s2[0],&c2,y)*2.2f+y*.3f;o[i]=th(y*1.15f);}end=.5f*ln*mx(1,X_[13]);break;}
+  case 2:{SC c=svc((900+to*1400)*tu*X_[4],1.3f);for(int i=0;i<n;i++){f32 u=T+i*dt,e=0;if(u<.011f)e=ex(-u/.004f);else if(u<.023f)e=ex(-(u-.011f)/.004f);else e=ex(-(u-.023f)/(.055f*ln*X_[5]));o[i]=svbp(&v->s1[0],&c,nz())*e*1.9f;}end=.55f*ln*mx(1,X_[5]);break;}
+  case 3:case 4:{f32 len=(v->n==3?.055f:.34f*X_[3])*ln*K[6];static const f32 M[6]={2,3.03f,4.16f,5.43f,6.79f,8.21f};SC c=svc(mn(15000,(5200+to*4200)*X_[0]),.9f),c2=svc(mn(15000,7200*X_[0]),.7f);for(int i=0;i<n;i++){f32 u=T+i*dt,y=0,e=hit(u,.0008f,len);for(int m=0;m<6;m++){f32 inc=125*K[5]*M[m]*tu*ISR;y+=rd(wlev(&W[3],inc),v->ph[2+m]);v->ph[2+m]+=inc;if(v->ph[2+m]>=1)v->ph[2+m]-=1;}y=svhp(&v->s1[0],&c,y)*.2f*X_[2]+svhp(&v->s1[1],&c2,nz())*.22f*(.5f+to)*X_[1];o[i]=y*e;}end=len*2.4f+.05f;break;}
+  case 5:{f32 len=.36f*ln*X_[7];SC c=svc(700+to*900,1.2f);for(int i=0;i<n;i++){f32 u=T+i*dt,fr=fall((150+pu*60)*tu,92*tu,.12f,u)*X_[6];o[i]=(sinph(&v->ph[0],fr*ISR)+.18f*sinph(&v->ph[1],fr*1.51f*ISR)*(fam==4?2:1))*hit(u,.001f,len*1.6f)*.85f+svbp(&v->s1[0],&c,nz())*hit(u,.001f,.03f)*(.2f*to+.04f);}end=len*2.6f;break;}
+  case 6:{for(int i=0;i<n;i++){f32 u=T+i*dt,f=fall((1650+to*500)*tu*X_[8],(800+to*300)*tu*X_[8],.008f,u);o[i]=sinph(&v->ph[0],f*ISR)*hit(u,.0005f,.045f*ln*X_[9])*.5f+sinph(&v->ph[1],480*tu*X_[8]*ISR)*hit(u,.0005f,.04f*ln*X_[9])*.16f;}SC c=svc(420*mn(1,X_[8]),.7f);for(int i=0;i<n;i++)o[i]=svhp(&v->s1[0],&c,th(o[i]*1.6f));end=.14f*ln*mx(1,X_[9])+.05f;break;}
+  default:{SC c=svc(mn(15000,(4800+to*3200)*tu*X_[10]),1.8f);for(int i=0;i<n;i++){f32 u=T+i*dt;o[i]=svbp(&v->s1[0],&c,nz())*hit(u,.018f,.07f*ln*X_[11])*1.1f;}end=.2f*ln*mx(1,X_[11])+.05f;}}
   static const f32 LV[8]={.83f,.8f,.5f,.95f,.97f,.73f,.41f,.52f};if(!s){f32 g=LV[v->n];for(int i=0;i<n;i++)o[i]*=g;}
   {f32 dv=t->p[DRV],cu=t->p[CUT];if(dv>.01f){f32 g=1+dv*dv*24,c=1/pw(g,.62f);for(int i=0;i<n;i++)o[i]=th(o[i]*g*1.4f)*c*1.25f;}if(cu>1&&cu<17500){SC c=svc(cu,.75f);for(int i=0;i<n;i++)o[i]=svlp(&v->s2[1],&c,o[i]);}}
   f32 e0=v->env;f32 tg=v->stage==9?0:1,kk=kof(.006f,1);if(v->fresh==0){v->env=1;v->fresh=1;}for(int i=0;i<n;i++){v->env+=(tg-v->env)*kk;L[i]+=o[i]*gl*v->env;R[i]+=o[i]*gr*v->env;}(void)e0;v->q+=n*dt;v->lvl=.3f;if(v->q>end||(v->stage==9&&v->env<.001f))v->on=0;}
 // The singing mouth: five resonances for a vowel between ah, ee and oo
 static void vowel(f32 o,f32 w,f32*F){F[0]=mixf(290,840,o);F[1]=mixf(mixf(780,2300,w),mixf(1060,1760,w),o);F[2]=mixf(2400,2980,w);F[3]=3500;F[4]=4500;}
 static f32 vo_[2][CH];
-static void vrender(V*v,int n){Trk*t=&tk[v->trk];f32*L=t->b.l,*R=t->b.r;if(v->type==SKINS){drumR(v,t,L,R,n);return;}
+static void vrender(V*v,int n){Trk*t=&tk[v->trk];f32*L=tk[v->out].b.l,*R=tk[v->out].b.r;if(v->type==SKINS){drumR(v,t,L,R,n);return;}
   // Envelope first; it decides whether anything else is worth doing
   f32 e[CH];f32 a=mx(.0015f,P(ATT)),kd=kof(P(DEC)/3,1),kr=kof(v->sT>0?v->sT:P(REL)/4,1),su=P(SUS);if(v->stage==0){f32 inc=ISR/a;for(int i=0;i<n;i++){if(v->stage==0){v->env+=inc;if(v->env>=1){v->env=1;v->stage=1;}}else v->env+=(su-v->env)*kd;e[i]=v->env;}}else if(v->stage==1)for(int i=0;i<n;i++){v->env+=(su-v->env)*kd;e[i]=v->env;}else for(int i=0;i<n;i++){v->env-=v->env*kr;e[i]=v->env;}
   if(v->stage==3&&v->env<.00025f){v->on=0;return;}

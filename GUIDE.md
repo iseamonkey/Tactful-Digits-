@@ -24,8 +24,9 @@ You can jump about freely. Sound before notes is fine. Singing first and buildin
 
 ### What keeps it from clashing
 
-- **The key.** Every instrument is tuned to the song's key, so wrong notes are hard to hit.
+- **The key.** Every instrument is tuned to the song's key, so wrong notes are hard to hit. Adding a track never changes the key, or anything on your other tracks.
 - **The chords.** With **In the chord** on, notes follow the chord in each bar. With **In the key**, you get every note in the scale: more freedom, a little more risk.
+- **Or not.** **Any note** opens every note there is, on that one track, for when you want to play outside the key. A track can also have **a key of its own**. Chapter 4 has all four.
 - **The drums.** New ideas listen to your drums. Bass lands with the kick, tunes lean on the hits, and a second drum track makes room for the first. Chapter 5 has the details.
 
 ## 2. Your first song in ten minutes
@@ -71,14 +72,35 @@ Each track shows its loop drawing itself as it plays, and its level.
 - **The slider** is the track's level. If you recorded it moving, it moves here too.
 - **Overdub or Replace**, at the top. Overdub adds to what is in the loop. Replace starts fresh from your first note. *Use Overdub when:* you want to record the kick first, then the hats on the next time round.
 - **The arrow** narrows the column to give the instrument more room.
-- **Add track** adds another, up to 24.
+- **Add track** adds another, up to 40, counting parts.
+
+### Parts: tracks inside a track
+<!--go:sheet.part-->
+
+A track can hold **parts**: a harmony, a copy, a second voice, the hats on their own. A part plays along with its track and uses the same loop letters, but it has its own notes, sound, level and effects. An effect on the whole track covers all of its parts.
+
+*Why bother:* put an echo on all of the vocals, then a Swirl on just one of them. Or add a harmony to a tune and blur only the harmony.
+
+![A harmony inside a tune, with an echo over both](guide/parts.jpg)
+
+Tap **Copy, harmony or a new part** under the track you are on (drums say **Copy it, or split it into parts**). On a narrow screen it is the **Part** button at the top. Then choose:
+
+- **Copy this line**, or **Copy these takes**. The copy starts out sounding the same. Change only the copy.
+- **An empty part.** Play something new on top.
+- **Record a voice part**, or **Record another voice part.** Sing on top, with effects of its own.
+- **Harmony.** **Third above**, **Third below**, **Fifth above**, **Fourth below**, **Octave up** or **Octave down**, worked out from the notes that are there and kept in the key.
+- **Split the drums.** Move the **Kick**, **Snare and clap**, **Hats and shaker** or **Toms and rim** into a part. *Use it when:* you want echo on the snare and nothing else.
+
+Parts sit under their track with a line joining them. The button showing how many there are folds them away. On the Loops and Song pages a track and its parts are one row, so they always travel together. M, S and the slider on the track cover its parts as well; the ones on a part are only for that part.
 
 ### Hold a track for its options
 <!--go:sheet.track-->
 
 - **Name**, **colour and shape.** Useful once you have more than six tracks.
-- **Duplicate.** *Use it when:* you want the same part on two sounds, such as a soft piano under a bright bell.
-- **Delete track.** Undo brings it back.
+- **Copy to a new track.** Its parts come too. On a part, it is **Copy to a new part**. *Use it when:* you want the same tune on two sounds, such as a soft piano under a bright bell.
+- **Delete track**, or **Delete part.** Undo brings it back.
+- **Add a part**, **Put it inside another track** and **Make it a track of its own.** Taking a part out brings the effects it was going through, so it sounds the same. *Use Put it inside when:* you recorded three vocals on three tracks and now want one echo over all of them.
+- **Key, for this track only.** See chapter 4.
 - **Timing: play early or late.** Moves the whole track by a few thousandths of a second. *Use it when:* a beat feels stiff. A snare or bass slightly late feels relaxed; hats slightly early feel urgent.
 - **Move up** and **Move down.**
 - **Turn this loop into a recording.** You get the loop back as sound, effects included, on a new track. *Use it when:* you want to chop, reverse, stretch or scratch something you made with notes. A chord loop turned into a recording and chopped onto pads is a classic hip-hop trick.
@@ -143,8 +165,21 @@ If the track has effects, each one appears under the instrument as a small livin
 The row at the top shows the best few ways to play this kind of track. **All** opens every one: 9 for drums and 20 for everything else. You can change at any time and the notes stay. Beside it you will find:
 
 - **Octave** arrows, to move your hands higher or lower.
-- **Effects**, which opens the effects for this track (chapter 9).
+- **Effects**, which opens the effects for this track, its parts or the whole song (chapter 9).
 - **The sound's name**, with arrows to step through sounds while the loop plays. Tap the name for the full list. *Use it when:* the notes are right and the mood is not.
+
+### Staying in key, or not
+
+These buttons sit under the instrument choices. Each track has its own setting, and nothing you choose here touches another track.
+
+- **In the chord.** Notes follow the chord in each bar. The safest.
+- **In the key.** Every note of the song's scale.
+- **Any note.** Every note there is. Improvise as you like. *Use it when:* you want a blue note, a slide between keys, or trouble.
+- **A key of its own.** Hold the track, or tap the key at the top, and look for **Key, for this track only** or **Only** followed by the track's name. The choices there are **Follow the chords**, **Follow the key**, **Any note** and **A key of its own**. Changing the song's key later leaves this track where it is.
+
+If you wander off and want to come back, **Pull the notes in this loop into the song's key** is in the same place. In Notes, **More** has **Pull into the key** and **Pull onto the chords**, for the whole loop or for the notes you selected. Ideas are always made to suit the song, whichever you choose.
+
+Recordings are never changed unless you ask. **Match its pitch to the song** and **Match pitch** are in chapter 8.
 
 ## 5. Drums, groove and playing in time
 
@@ -264,10 +299,15 @@ Tap a take to select it, or drag it to move it. Tap the numbers along the top, o
 - **Trim.** Shows the whole recording with a handle at each end. **Cut the silence off both ends**, nudge **Earlier** or **Later**, **Hear it**, or **Bring back everything**. Nothing you trim is ever lost. *Use it when:* there is a cough at the start.
 - **Cut.** Scissors: tap a take anywhere and it is cut there. *Use it when:* one word is good and the next is not.
 - **Chop.** Cuts it all at once: **Between the words**, on the beat, or into 2, 4, 8 or 16. Then **Shuffle them**, **Turn every other one around** or **Tighten to the beat**. *Use it when:* you want a stuttering vocal hook. Say one sentence, chop it into 8, shuffle.
-- **Duplicate.** Puts a copy straight after. **Copy to** puts one in any bar. *Use it when:* you sang one good chorus and need three.
+- **Duplicate.** Puts a copy straight after. **Copy to** puts one in any bar, in **a new part** of this track, or on **a new track**. *Use it when:* you sang one good chorus and need three.
+- **Copy to new track.** One tap: the take appears on a track of its own, in the same place, with its effects. *Use it when:* you want a doubled voice you can treat completely differently.
+- **Effects.** Puts effects on this take and no other. Its name on the timeline shows what is on it. Copies of a take get effects of their own, so changing one leaves the other alone. Chapter 9 explains the page. *Try:* Bounce back on **All of Voice**, then Swirl on one take.
+- **Match pitch.** Listens to the take and tells you how far it is from the song's key. **Move the whole take** shifts everything by the same amount. **Tune each note gently** bends notes towards the key and keeps the slides. **Tune each note firmly** snaps them. **As it was sung** takes it off again. *Use it when:* you sang without the music, or brought in a recording from somewhere else. <!--go:do.match-->
 - **Backwards**, **Lower**, **Higher**, **Level**, **Mute**, **Delete.** *Try:* a copy pitched down 12 and turned low, under the lead.
 - **Timing.** **Start on the beat**, nudge by **10 ms**, **Fit** it to whole bars, **Pull words to the beat** with a slider for how firmly, **Match new tempo** after you change speed, and **Original timing** to undo it all. **Shift every new take by** fixes a device that always runs late. *Use it when:* you were a little behind. Start with **Start on the beat**; add Pull words only if you need it.
 - **More.** **Thicken it** (like singing it twice), **Turn it into notes** (hears the melody and writes it for an instrument), **Chop, reverse or scratch it** (opens a copy on its own track), **Fades**, and **Save as a sound file**.
+
+**New takes** can be matched for you. Under Match pitch, or in the key page at the top, choose **Leave as sung** (how it starts), **Move to the key**, **Tune gently** or **Tune firmly**. It only ever changes the new take, never the song.
 
 ### Hear it while you change it
 <!--go:do.listen-->
@@ -294,15 +334,32 @@ On such a track, **Sound** has the record tools.
 
 There are 41. You play them with a finger, like instruments.
 
-### Three ways to use one
+Tap **Effects** on the Play page, a family on the Voice track, or **+ Effect** in Sound. They all open the same page, and it asks two things. <!--go:do.fx-->
 
-1. **Always on.** In **Sound**, tap **+ Effect**. It colours the whole track all the time. *Use it when:* the bass needs warmth in the entire song. <!--go:view.sound-->
-2. **As a layer.** Tap **Effects** on the Play page (or a family on the Voice track), choose one and touch the big shape. It sounds while your finger is down. With **Record** on, each touch becomes a layer. With Record off, tap **Keep that** to save what you just did. *Use it when:* only one word should echo. <!--go:do.fx-->
-3. **Over everything.** Choose **Every track** and the layer goes on the Effects track, covering the whole mix. *Use it when:* the whole song should sink under water before the chorus. <!--go:kind.fx-->
+### What is it on?
 
-**While I touch** or **Stays on** decides what happens when you lift your finger. **Lay it over everything here** covers the whole loop or song in one tap. If you have chosen a bar, it covers just that one.
+- **Take 2** (or whichever take is chosen). Only that recording.
+- **Main line only.** On a track with parts: its own notes, not the parts.
+- **The track or part's name.** On a track, **All of** it, parts and takes included.
+- **All of** the track a part sits in, so you don't have to leave the part.
+- **Every track.** The whole song.
 
-**Choosing bars.** Above the timeline are the same **All, 1, 2, 3, 4** and **Repeat** buttons as on the Play page. *Try:* choose bar 4, lay an echo over it, and leave the other three clean. **Fine controls** has every setting as a slider, including **Mix**, which is how much of the plain sound is left. **Leave it on all the time** turns a layer into an always-on effect.
+They stack. Echo on all of the vocals and Swirl on one take means that take gets both.
+
+### When?
+
+- **Always.** Each effect is a switch: tap to put it on, tap again to take it off. Use as many as you like. A dot means it is on. The row underneath shows them in the order the sound goes through: drag to change the order, tap one to shape it. **On** and **Off** compare with and without, **Fine controls** has every setting as a slider, including **Mix**, which is how much of the plain sound is left, and **Remove** takes it away for good. An effect you have shaped keeps its shape while it is off. *Use it when:* the bass needs warmth in the entire song.
+- **When I touch.** It sounds while your finger is down. With **Record** on, each touch becomes a layer you can move and trim. With Record off, tap **Keep that** to save what you just did. **Hold it on** keeps it going until you tap **Let go**. *Use it when:* only one word should echo.
+
+If the music is stopped, touching an effect plays the loop so you can hear it, then stops a moment after you let go. Tap **Listen** to keep it going.
+
+**Only in bar 3** appears when you have chosen a bar. It turns the effect into a layer over just that bar, which you can then copy to others.
+
+To make an always-on effect move, press Record and shape it. **Clear moves** wipes what you recorded. Stuck record, Ice and Turntable only make sense by hand, so they switch to **When I touch** by themselves.
+
+**Lay it over everything here** covers the whole loop or song with a layer in one tap. If you have chosen a bar, it covers just that one.
+
+**Choosing bars.** Above the timeline are the same **All, 1, 2, 3, 4** and **Repeat** buttons as on the Play page. *Try:* choose bar 4, lay an echo over it, and leave the other three clean. **Leave it on all the time** turns a layer into an effect that is always on.
 
 ### Layers are like takes
 
@@ -431,7 +488,7 @@ A song comes alive when things change. There are five ways to do that.
 Go here when something is nearly right.
 
 - **Draw.** Tap to add, drag to move, pull the right edge to stretch, tap a note to remove it.
-- **Select.** Drag a box round some notes, then move them together, or **Copy**, **Paste** and **Delete**. *Use it when:* the first two bars should come back in bars five and six.
+- **Select.** Drag a box round some notes, then move them together, or **Copy**, **Paste** and **Delete**. *Use it when:* the first two bars should come back in bars five and six. **Move to a part** and **Copy to a part** give those notes a part of their own. *Use it when:* only the high notes should shimmer.
 - **1/4, 1/8, 1/16, 1/32.** How finely notes land.
 - **Orbit or Grid** (drums). Orbit shows each drum as a ring; Grid shows rows. Same beat.
 - **The lower lane.** Tap its name to switch:
@@ -439,7 +496,7 @@ Go here when something is nearly right.
   - **Chance.** How often a note plays. *Use it when:* you want a loop that is never quite the same twice.
   - **Repeats.** Turns one note into a quick roll. Good on the last hat before a chorus.
   - **Any sound control**, drawn through the loop.
-- **More.** **Tidy timing** and **Loosen timing**; **Half speed** and **Double speed**; **Reverse**; **Shift earlier** and **Shift later**; **Octave** and **Step** up and down; **Make chords** (stacks harmony on each note); **Hold together** (joins each note to the next); **Clear loop**; and the loop's **Length**. *Try:* Half speed on a tune for the breakdown.
+- **More.** **Tidy timing** and **Loosen timing**; **Half speed** and **Double speed**; **Reverse**; **Shift earlier** and **Shift later**; **Octave** and **Step** up and down; **Pull into the key** and **Pull onto the chords**; **Make chords** (stacks harmony on each note); **Hold together** (joins each note to the next); **Clear loop**; and the loop's **Length**. *Try:* Half speed on a tune for the breakdown.
 - **The bar buttons, Repeat and the timeline**, **Copy to all bars**, **Idea**, **Vary**, **Beats**, **Progressions** and **Rhythm** are here too, so you don't have to go back.
 
 ## 13. Loops: trying things together
@@ -517,7 +574,11 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 - **…build up to a drop.** Weather with the Riser sound, a Funnel layer opening over four bars, Drop the lows for the last bar.
 - **…make it sound human.** Loosen timing in Notes, Loose in Beats, vary the Strength lane, or play the bass a little late.
 - **…make it sound old.** Old record and Reels on every track, or the Old tape finish.
-- **…fix my singing.** Clean up, Start on the beat, Balloon with a little pull into the key, Squeeze, then a little Room.
+- **…add a harmony and treat it differently.** Copy, harmony or a new part, Third above, then Effects. It opens on just the harmony.
+- **…put one effect over all my vocals and another on one of them.** Effects, All of Voice. Then tap the take, Effects, and choose the second one.
+- **…play outside the key.** Any note, under the instrument choices. Only that track changes.
+- **…use a recording that's in another key.** Tap the take, Match pitch, Move the whole take.
+- **…fix my singing.** Clean up, Start on the beat, Match pitch, Squeeze, then a little Room.
 - **…turn my singing into something else.** Robot, Choir, or Chop into 8 and shuffle.
 - **…write a tune I'm humming.** Menu, Hum or sing a part.
 - **…make a loop that never repeats exactly.** Chance in the lower lane, Marbles with Pegs flip, or Random steps on a dial.
@@ -531,6 +592,7 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 - **Only one bar is playing.** Repeat is on. Tap Repeat, or All, or anywhere else on the timeline.
 - **Idea or Clear only changed one bar.** A bar is chosen. Tap All first.
 - **My other tracks changed when I changed the chords.** Move other tracks too is on (orange). Turn it off.
+- **An effect is on more than I wanted.** Open Effects and look at what is lit after **On**. Remove it there, choose something smaller, and tap it again.
 - **My voice lands late.** Mic and files, Line up the mic. Do it once.
 - **I can hear the song inside my voice take.** Clean up, or headphones next time.
 - **It says the browser won't keep songs.** Private browsing does that. Use Save song file before you leave.

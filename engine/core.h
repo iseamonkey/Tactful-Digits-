@@ -3,7 +3,7 @@ typedef float f32; typedef double f64; typedef unsigned char u8; typedef short i
 #define EX(n) __attribute__((export_name(#n)))
 #define I static inline
 #define CH 32
-#define NT 25
+#define NT 73
 #define NV 96
 #define NX 400
 #define PI 3.14159265358979f
