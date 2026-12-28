@@ -177,7 +177,7 @@ These buttons sit under the instrument choices. Each track has its own setting, 
 - **Any note.** Every note there is. Improvise as you like. *Use it when:* you want a blue note, a slide between keys, or trouble.
 - **A key of its own.** Hold the track, or tap the key at the top, and look for **Key, for this track only** or **Only** followed by the track's name. The choices there are **Follow the chords**, **Follow the key**, **Any note** and **A key of its own**. Changing the song's key later leaves this track where it is.
 
-If you wander off and want to come back, **Pull the notes in this loop into the song's key** is in the same place. In Notes, **More** has **Pull into the key** and **Pull onto the chords**, for the whole loop or for the notes you selected. Ideas are always made to suit the song, whichever you choose.
+If you wander off and want to come back, **Pull the notes in this loop into the song's key** is in the same place. In Notes, **More** has **Pull into the key** and **Pull onto the chords**, for the whole loop or for the notes you selected. Ideas are always made to suit the song, whichever you choose: before writing anything, **Idea** listens to what your other tracks are playing, works out the chord in each bar, and fits around it. That includes a bass line you played yourself.
 
 Recordings are never changed unless you ask. **Match its pitch to the song** and **Match pitch** are in chapter 8.
 
