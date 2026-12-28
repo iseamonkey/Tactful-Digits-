@@ -69,7 +69,7 @@ static void chunk(f32*oL,f32*oR,f32*tp,int n){static Buf bus,rs,es;memset(&bus,0
   if(hd)handRun(L,R,n);if(tapT==NT-1)for(int j=0;j<n;j++)tp[j]=(L[j]+R[j])*.5f;
   f32 m0=mv_;mv_+=(mvT-mv_)*kof(.012f,n);f32 m1=mv_,kr=kof(.09f,1);
   // Look a moment ahead, so peaks are eased down before they arrive
-  for(int j=0;j<n;j++){f32 g=mixf(m0,m1,(j+1)*in),l=L[j]*g,r=R[j]*g,p=mx(ab(l),ab(r)),t=p>.89f?.89f/p:1;laL[law&255]=l;laR[law&255]=r;law++;static f32 hold=1;static int hc;if(t<hold){hold=t;hc=LAH;}else if(hc>0)hc--;else hold+=(t-hold)*kr;lg_+=(hold-lg_)*.045f;l=laL[(law-1-LAH)&255]*lg_;r=laR[(law-1-LAH)&255]*lg_;f32 a=ab(l);if(a>.89f)l=(l<0?-1:1)*(.89f+.1f*th((a-.89f)*10));a=ab(r);if(a>.89f)r=(r<0?-1:1)*(.89f+.1f*th((a-.89f)*10));if(clk<.12f){f32 c=.18f*sn(TAU*clkF*clk)*ex(-clk/.015f)*mn(1,clk*2000);l+=c;r+=c;clk+=ISR;}if(l!=l)l=0;if(r!=r)r=0;oL[j]=l;oR[j]=r;mpk[NT]=mx(mpk[NT]*.9995f,mx(ab(l),ab(r)));}
+  for(int j=0;j<n;j++){f32 g=mixf(m0,m1,(j+1)*in),l=L[j]*g,r=R[j]*g,p=mx(ab(l),ab(r)),t=p>.89f?.89f/p:1;laL[law&255]=l;laR[law&255]=r;law++;static f32 hold=1;static int hc;if(t<hold){hold=t;hc=LAH;}else if(hc>0)hc--;else hold+=(t-hold)*kr;lg_+=(hold-lg_)*.045f;l=laL[(law-1-LAH)&255]*lg_;r=laR[(law-1-LAH)&255]*lg_;f32 a=ab(l);if(a>.89f)l=(l<0?-1:1)*(.89f+.1f*th((a-.89f)*10));a=ab(r);if(a>.89f)r=(r<0?-1:1)*(.89f+.1f*th((a-.89f)*10));if(clk<.12f){f32 c=.1f*sn(TAU*clkF*clk)*ex(-clk/.015f)*mn(1,clk*2000);l+=c;r+=c;clk+=ISR;}if(l!=l)l=0;if(r!=r)r=0;oL[j]=l;oR[j]=r;mpk[NT]=mx(mpk[NT]*.9995f,mx(ab(l),ab(r)));}
   kickT+=n*ISR;if(playing)beat+=(f64)n*bps*ISR;}
 EX(run)void run(int n){int i=0;while(i<n){int m=n-i<CH?n-i:CH;chunk(outL+i,outR+i,tapB+i,m);i+=m;}}
 EX(right)f32*right(){return outR;}

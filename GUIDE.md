@@ -540,7 +540,7 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 - **Stage.** Tracks standing on a stage. Left and right is where you hear them; further back is more room; the ring is level. *Use it first.* Bass, kick and voice in the middle at the front, everything else around them.
 - **Desk.** Faders and dials for every track: pan, room send, echo send, level, M and S. Two taps on a fader puts it back. *Use it when:* you want precise. <!--go:mix.desk-->
 - **Hands.** Hold a shape while the song plays: **Filter** (muffled to thin), **Repeat**, **Echo throw**, **Tape stop** and **Drop the lows**. Everything returns when you let go. Press Record to keep your moves. *Use it when:* you want a drop. Hold Drop the lows for a bar, then let go on the one. <!--go:mix.hands-->
-- **Master.** The whole mix, with three finishes: **Gentle polish**, **Loud and close** and **Old tape**. Add any effect here too. *Use it last.* If you need a lot of it, the balance is the real problem. <!--go:mix.master-->
+- **Master.** The whole mix, with three finishes: **Gentle polish**, **Loud and close** and **Old tape**. Add any effect here too. **Master level** makes the whole song louder or quieter. The app leaves room above the mix so that turning up one track doesn't push the others down. If you use up that room with Master level, or use **Loud and close**, the loudest parts start to push the rest down again. *Use it last.* If you need a lot of it, the balance is the real problem. <!--go:mix.master-->
 - **Shared room and echo.** One room and one echo that every track can send to. *Use it when:* the parts sound recorded in different places. A little shared room glues them. <!--go:sheet.space-->
 
 ### Export and save
