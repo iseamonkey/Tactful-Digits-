@@ -170,7 +170,7 @@ The row at the top shows the best few ways to play this kind of track. **All** o
 
 ### Staying in key, or not
 
-These buttons sit under the instrument choices. Each track has its own setting, and nothing you choose here touches another track.
+These buttons sit under the instrument choices. Each track has its own setting, and nothing you choose here touches another track. You see only the choices that make a difference for the instrument you are playing. On **Keys**, a key outside the song's key gives you the nearest note inside it, until you choose **Any note**.
 
 - **In the chord.** Notes follow the chord in each bar. The safest.
 - **In the key.** Every note of the song's scale.
