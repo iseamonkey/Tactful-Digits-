@@ -521,6 +521,7 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 
 - **The top strip.** Draw how full the song should feel. Low is quiet and high is everything. The tracks arrange themselves underneath. *Use it first,* then correct by hand.
 - **Energy opens the sound.** A slider that also makes the sound brighter as the line rises.
+- **More tracks than fit?** A button under the track names says how many are out of sight. Tap it to go to them, or swipe up and down on the grid. Swiping sideways paints.
 - **Paint** puts a loop in the bars you drag over, with **Auto** or the letter you choose. **Erase** takes it out. **Level** draws each track's loudness through the song. *Use Level when:* the pad should fade in over eight bars.
 - **Play loops or Play song** chooses what the play button plays.
 - **The ruler.** Tap it to choose where playing starts. Drag along it to repeat just that part; tap inside to stop repeating. *Use it when:* you are working on the join between verse and chorus.
