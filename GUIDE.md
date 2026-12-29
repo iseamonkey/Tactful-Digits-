@@ -164,7 +164,7 @@ If the track has effects, each one appears under the instrument as a small livin
 
 The row at the top shows the best few ways to play this kind of track. **All** opens every one: 9 for drums and 20 for everything else. You can change at any time and the notes stay. Beside it you will find:
 
-- **Octave** arrows, to move your hands higher or lower.
+- **Octave** arrows move the track up or down an octave: everything already recorded in its loops, and whatever you play next. Choose bars first and only those bars move. Tap the word **Octave** between the arrows to choose **Only what I play next**, for a low part and a high part on one track.
 - **Effects**, which opens the effects for this track, its parts or the whole song (chapter 9).
 - **The sound's name**, with arrows to step through sounds while the loop plays. Tap the name for the full list. *Use it when:* the notes are right and the mood is not.
 
@@ -270,7 +270,7 @@ The row of chords above every chord instrument is your loop, one box for each ba
 - **Progressions.** Ready-made sets, sorted by feeling: pop and rock, minor and moody, soul and jazz, blues, dance, dream and film, folk and world. Each says what it does in a few words. **Surprise me** picks one, and **Keep the chords playing now** saves your own. *Use it when:* you have a beat and no idea where to go. Pick by the mood in the description. <!--go:sheet.prog-->
 - **Rhythm.** How the chords are played: held, stabs, pulse, Latin, broken or strummed. *Use it when:* the chords are right and the track doesn't move. Change Held to Offbeat and it becomes a dance track. <!--go:sheet.rhythm-->
 - **Voicing.** Colour (plain, 7th, 9th, 11th), spread (close, open, wide, with a bass note) and strum. *Use it when:* the chords sound muddy (try Open) or childish (try 7th). <!--go:sheet.voicing-->
-- **Move other tracks too.** Off: only the chords track changes. On: every other track moves to fit the new chords, and the button turns orange as a reminder. *Turn it on when:* the whole song should follow a new progression. *Leave it off when:* you are only trying things out.
+- **Move other tracks too.** Off: only the chords track changes. On: every other track moves to fit the new chords, in the loop it is on, and the button turns orange as a reminder. Either way, your other loops keep the chords you gave them. *Turn it on when:* the whole song should follow a new progression. *Leave it off when:* you are only trying things out.
 
 *In the flow:* if you are starting from chords, write them before bass and tune, because those will follow. If the tune came first, try progressions with Move other tracks off until one flatters it.
 
@@ -395,7 +395,7 @@ In **Song**, a layer stays at the bar where you put it.
 
 - **Bend.** Up to bend, sideways to fold. *Use it when:* drums or bass need grit, from warm to wrecked. <!--go:fx.drive-->
 - **Crumble.** Left for bigger blocks, up for more grind. *Use it when:* you want an old games console. <!--go:fx.crush-->
-- **Reels.** Warm, unsteady tape. Hold a reel to drag it. *Use it when:* something is too clean, or you want the tape to slump at the end of a verse. <!--go:fx.tape-->
+- **Reels.** Warm, wobbly tape. Hold a reel to slow it down: the pitch sinks and stays down for as long as you hold, then climbs back when you let go. *Use it when:* something is too clean, or you want the tape to slump at the end of a verse. <!--go:fx.tape-->
 - **Mouth.** Makes anything say ah, ee, oo. Pull down to open, sideways to stretch. *Use it when:* a synth should talk. <!--go:fx.mouth-->
 - **Sympathy.** Five tuned strings hum along with whatever you play. Slide a bead to tune one. *Use it when:* drums should ring in key. <!--go:fx.harp-->
 - **Robot.** Your words, spoken by the chord that is playing. Sideways from whisper to buzz, down for bigger. *Use it when:* you can't sing, or don't want to. It is always in tune. <!--go:fx.robot-->
@@ -594,6 +594,7 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 - **Idea or Clear only changed one bar.** A bar is chosen. Tap All first.
 - **My other tracks changed when I changed the chords.** Move other tracks too is on (orange). Turn it off.
 - **An effect is on more than I wanted.** Open Effects and look at what is lit after **On**. Remove it there, choose something smaller, and tap it again.
+- **The app closed while I was recording.** Open the song again. The take is saved every few seconds as you sing, so what you had sung so far comes back on the Voice track.
 - **My voice lands late.** Mic and files, Line up the mic. Do it once.
 - **I can hear the song inside my voice take.** Clean up, or headphones next time.
 - **It says the browser won't keep songs.** Private browsing does that. Use Save song file before you leave.

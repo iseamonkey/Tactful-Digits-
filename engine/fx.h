@@ -47,10 +47,18 @@ FN(f_chop){ST(G1);if(x->fresh)s->g=1;static const f32 R_[3]={2,1,.5f};f32 k=kof(
 FN(f_pump){ST(G1);if(x->fresh)s->g=1;static const f32 E[4]={.5f,1,2,1};int m=(int)cl(T_(2),0,3);f32 per=E[m],k1=kof(.004f,1),k2=kof(per/bps*Q_(1)*.3f,1);for(int j=0;j<n;j++){f32 u=9;if(m==3)u=kickT+j*ISR;else if(playing){f32 b=barPos(j);b-=fl(b/per)*per;u=b/bps;}if(u<.03f)s->g+=(1-Q_(0)-s->g)*k1;else s->g+=(1-s->g)*k2;L[j]*=s->g;R[j]*=s->g;}}
 typedef struct{f32 ph;S2 f[2];}Cr;
 FN(f_crush){ST(Cr);IN;SC c=svc(Q_(3),.8f);f32 b=Q_(0),q=pw2(mn(b,8)-1),fi=cl((b-8)*.25f,0,1),inc=Q_(2)*ISR;const f32*w=wlev(&W[3],inc);for(int j=0;j<n;j++){f32 ri=LP(1),m=1-ri+ri*rd(w,s->ph);s->ph+=inc;if(s->ph>=1)s->ph-=1;for(int k=0;k<2;k++){f32*B=k?R:L,y=cl(B[j],-1,1);f32 z=__builtin_nearbyintf(y*q)/q;y=(z*(1-fi)+y*fi)*m;B[j]=svlp(&s->f[k],&c,y);}}}
-typedef struct{f32 l[65536],r[65536],p1,p2,d,sp;int w;f32 lp[2],hh,ng;OS u[2],o[2];}Tp;
+typedef struct{f32 l[65536],r[65536],p1,p2,p3,d,d2,xf,sp;int w;f32 lp[2],hh,ng;OS u[2],o[2];}Tp;
 // Hiss and crackle belong to the music: they fade away a moment after it stops
 static f32 air(f32*g,const f32*L,int n){f32 p=0;for(int j=0;j<n;j++)p=mx(p,ab(L[j]));f32 t=p>2e-4f?1:0;*g+=(t-*g)*kof(t>*g?.03f:.9f,n);return*g;}
-FN(f_tape){ST(Tp);IN;if(x->fresh){s->d=.005f*SR;s->sp=0;}f32 sa=Q_(2),k=opk(15000-Q_(4)*11500),pre=1+sa*2,po=1/(1+sa*1.1f),hi=Q_(3)*.012f*air(&s->ng,L,n);for(int j=0;j<n;j++){s->p1+=.55f*ISR;if(s->p1>=1)s->p1-=1;s->p2+=6.3f*ISR;if(s->p2>=1)s->p2-=1;f32 w=sn1(s->p1)*LP(0)*.0035f+sn1(s->p2)*LP(1)*.00035f;s->sp+=((T_(5)>.5f?.72f:0)-s->sp)*(T_(5)>.5f?.0006f:.0012f);if(T_(5)>.5f){s->d+=s->sp;if(s->d>60000)s->d=60000;}else s->d+=mx(-3,(.005f*SR-s->d)*.0009f);f32 D=s->d+w*SR+2;D=mx(4,D);for(int c=0;c<2;c++){f32*B=c?R:L,*b=c?s->r:s->l,a,d;osup(&s->u[c],B[j]*pre,&a,&d);b[s->w]=osdn(&s->o[c],th(a*.9f+a*a*.06f),th(d*.9f+d*d*.06f))*1.1f;f32 y=op(&s->lp[c],k,lr(b,65535,s->w+65536-D));B[j]=y*po;}f32 z=nz(),h=z-s->hh;s->hh=z;L[j]+=h*hi;R[j]+=nz()*hi*.7f;s->w=(s->w+1)&65535;}}
+// Reels: two slow waves for wow and a quick one for flutter. Holding a reel slows the tape by a third of an octave and more; when the tape
+// has fallen a second behind, or the reel is let go and is back up to speed, a second head takes over in a short crossfade
+FN(f_tape){ST(Tp);IN;f32 base=(.003f+.0125f*Q_(0))*SR;if(x->fresh){s->d=base;s->sp=0;s->xf=1;}int hold=T_(5)>.5f;f32 sa=Q_(2),k=opk(15000-Q_(4)*11500),pre=1+sa*2,po=1/(1+sa*1.1f),hi=Q_(3)*.012f*air(&s->ng,L,n),tg=hold?.45f:0,ks=hold?.00016f:.00022f;
+  for(int j=0;j<n;j++){s->p1+=.55f*ISR;if(s->p1>=1)s->p1-=1;s->p3+=.23f*ISR;if(s->p3>=1)s->p3-=1;s->p2+=6.3f*ISR;if(s->p2>=1)s->p2-=1;
+    f32 w=(sn1(s->p1)*LP(0)*.0085f+sn1(s->p3)*LP(0)*.004f+sn1(s->p2)*LP(1)*.0005f)*SR;s->sp+=(tg-s->sp)*ks;s->d+=s->sp;
+    if(s->xf<1){s->d2+=s->sp;s->xf+=1/(SR*.05f);}else{int far=s->d>60000,back=!hold&&s->sp<.004f&&s->d>base+500;if(far||back){s->d2=s->d;s->d=base;s->xf=0;}else if(!hold&&s->sp<.02f&&s->d<=base+500)s->d+=(base-s->d)*.0002f;}
+    f32 D=mx(4,s->d+w+2),E=mx(4,mn(65000,s->d2+w+2)),g1=1,g2=0;if(s->xf<1){f32 q=mx(0,s->xf);g1=sn1(q*.25f);g2=sn1(.25f+q*.25f);}
+    for(int c=0;c<2;c++){f32*B=c?R:L,*b=c?s->r:s->l,a,d;osup(&s->u[c],B[j]*pre,&a,&d);b[s->w]=osdn(&s->o[c],th(a*.9f+a*a*.06f),th(d*.9f+d*d*.06f))*1.1f;f32 v=lr(b,65535,s->w+65536-D)*g1;if(g2>0)v+=lr(b,65535,s->w+65536-E)*g2;f32 y=op(&s->lp[c],k,v);B[j]=y*po;}
+    f32 z=nz(),h=z-s->hh;s->hh=z;L[j]+=h*hi;R[j]+=nz()*hi*.7f;s->w=(s->w+1)&65535;}}
 typedef struct{S2 h; f32 dl[1024],es,em,k;S2 h2;int w;}Wi;
 // Opening the fan on a sound with no sides of its own (a voice, a bass) makes some: a short echo of the middle, opposite in each ear.
 // It cancels out when the two ears are added together, so nothing is lost on a single speaker.
