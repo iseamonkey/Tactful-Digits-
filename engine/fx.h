@@ -51,8 +51,10 @@ typedef struct{f32 l[65536],r[65536],p1,p2,d,sp;int w;f32 lp[2],hh,ng;OS u[2],o[
 // Hiss and crackle belong to the music: they fade away a moment after it stops
 static f32 air(f32*g,const f32*L,int n){f32 p=0;for(int j=0;j<n;j++)p=mx(p,ab(L[j]));f32 t=p>2e-4f?1:0;*g+=(t-*g)*kof(t>*g?.03f:.9f,n);return*g;}
 FN(f_tape){ST(Tp);IN;if(x->fresh){s->d=.005f*SR;s->sp=0;}f32 sa=Q_(2),k=opk(15000-Q_(4)*11500),pre=1+sa*2,po=1/(1+sa*1.1f),hi=Q_(3)*.012f*air(&s->ng,L,n);for(int j=0;j<n;j++){s->p1+=.55f*ISR;if(s->p1>=1)s->p1-=1;s->p2+=6.3f*ISR;if(s->p2>=1)s->p2-=1;f32 w=sn1(s->p1)*LP(0)*.0035f+sn1(s->p2)*LP(1)*.00035f;s->sp+=((T_(5)>.5f?.72f:0)-s->sp)*(T_(5)>.5f?.0006f:.0012f);if(T_(5)>.5f){s->d+=s->sp;if(s->d>60000)s->d=60000;}else s->d+=mx(-3,(.005f*SR-s->d)*.0009f);f32 D=s->d+w*SR+2;D=mx(4,D);for(int c=0;c<2;c++){f32*B=c?R:L,*b=c?s->r:s->l,a,d;osup(&s->u[c],B[j]*pre,&a,&d);b[s->w]=osdn(&s->o[c],th(a*.9f+a*a*.06f),th(d*.9f+d*d*.06f))*1.1f;f32 y=op(&s->lp[c],k,lr(b,65535,s->w+65536-D));B[j]=y*po;}f32 z=nz(),h=z-s->hh;s->hh=z;L[j]+=h*hi;R[j]+=nz()*hi*.7f;s->w=(s->w+1)&65535;}}
-typedef struct{S2 h;}Wi;
-FN(f_width){ST(Wi);IN;SC c=svc(Q_(1),.75f);for(int j=0;j<n;j++){f32 m=(L[j]+R[j])*.5f,d=svhp(&s->h,&c,(L[j]-R[j])*.5f)*LP(0);L[j]=m+d;R[j]=m-d;}}
+typedef struct{S2 h; f32 dl[1024],es,em,k;S2 h2;int w;}Wi;
+// Opening the fan on a sound with no sides of its own (a voice, a bass) makes some: a short echo of the middle, opposite in each ear.
+// It cancels out when the two ears are added together, so nothing is lost on a single speaker.
+FN(f_width){ST(Wi);IN;SC c=svc(Q_(1),.75f);f32 q=kof(.05f,1);for(int j=0;j<n;j++){f32 m=(L[j]+R[j])*.5f,s0=(L[j]-R[j])*.5f,w=LP(0);s->es+=(s0*s0-s->es)*q;s->em+=(m*m-s->em)*q;f32 want=s->es>s->em*.02f?0:1;s->k+=(want-s->k)*q;s->dl[s->w]=m;f32 e=svhp(&s->h2,&c,s->dl[(s->w+1024-(int)(SR*.0113f))&1023]);s->w=(s->w+1)&1023;f32 d=svhp(&s->h,&c,s0)*w+(w>1?(w-1)*.8f*s->k*e:0);L[j]=m+d;R[j]=m-d;}}
 typedef struct{S2 f[2][4];f32 ph;}Mo;
 FN(f_mouth){ST(Mo);s->ph+=Q_(3)*n*ISR;s->ph-=fl(s->ph);f32 d=pw2(sn1(s->ph)*Q_(4)*.583f),o=Q_(0),w=Q_(1),F[3]={mixf(270,820,o),mixf(mixf(780,2250,w),mixf(1050,1750,w),o),mixf(2400,2950,w)};static const f32 G[3]={3.4f,2.7f,1.5f};SC c[3],lo=svc(180,.9f);for(int k=0;k<3;k++)c[k]=svc(F[k]*d,Q_(2)*(1+k*.3f));for(int j=0;j<n;j++)for(int k=0;k<2;k++){f32*B=k?R:L,x_=B[j],y=0;for(int m=0;m<3;m++)y+=svbp(&s->f[k][m],&c[m],x_)*G[m];B[j]=y+svlp(&s->f[k][3],&lo,x_)*.5f;}}
 typedef struct{f32 d[5][4096],lp[5],D[5];int w;S2 h[2];}Ha;
