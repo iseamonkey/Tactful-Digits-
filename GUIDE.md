@@ -435,13 +435,15 @@ In **Song**, a layer stays at the bar where you put it.
 
 The **Sound** page shows the instrument as a picture you can handle, with every dial below. **Surprise** makes a new sound at random, **All sounds** lists everything, and **Change instrument** swaps the instrument and keeps the notes.
 
+**All sounds** has over 200 of them on fourteen shelves: Bass, Pianos, Keys, Organs, Leads, Brass, Plucked, Bells, Pads, Strings, Winds, Voices, Air and noise, and Samples. Tap one and your loop plays on it. **Any** picks one for you. *Use it when:* the part is right and the sound isn't. Leave the loop playing and tap down a shelf.
+
 ### Kinds of track
 
 **Add track** groups them. The dice beside each adds it with an idea already playing. <!--go:sheet.add-->
 
 - **Rhythm. Drums:** eight drums and the beat library, the place to start. **Hand drums:** softer, swinging, off the grid; good as a second kit. **Beat machine:** deep kicks and turning wheels. *A good pair:* Drums for the backbone, Hand drums for the movement.
-- **Low and wide. Bass:** the part people feel. **Squelch:** acid lines with a talking filter. **Chords:** the harmony. **Pads:** long notes underneath. **Organ:** gospel, reggae, sixties.
-- **Tunes. Piano**, **Synth tune**, **Mallets** (marimba, bells, glass), **Strings** (plucked, bent and strummed), **Sparkle** (quick patterns), **Winds and bows** (flute, sax, fiddle, cello).
+- **Low and wide. Bass:** the part people feel. **Squelch:** acid lines with a talking filter. **Deep bass:** long low booms that slide from note to note. **Chords:** the harmony. **Pads:** long notes underneath. **Organ:** gospel, reggae, sixties. **String section:** a whole row of bows.
+- **Tunes. Piano**, **Electric keys** (warm and a bit dirty), **Brass** (swells, stabs, a trumpet), **Game sounds** (blips from an old console), **Synth tune**, **Mallets** (marimba, bells, glass), **Strings** (plucked, bent and strummed), **Sparkle** (quick patterns), **Winds and bows** (flute, sax, fiddle, cello).
 - **Voices and recordings. Choir:** singers with a mouth you can move. **Your voice:** the microphone track. **A sound:** anything you record or import. **Weather:** wind, rain, dust and air, for beds and builds. **Drawn sound:** draw the wave yourself.
 - **Shape and bring in. Effects:** layers over other tracks. **MIDI file:** parts from another app. **A whole sketch:** four parts at once to pull apart. *Use A whole sketch when:* you'd rather edit than start.
 
@@ -452,7 +454,7 @@ The **Sound** page shows the instrument as a picture you can handle, with every 
 - **String.** Plucked strings. Pull the string and let go, and where you pluck changes the tone.
 - **Sketch.** Draw one wave, draw another, and it moves between them. For sounds nobody else has.
 - **Grain.** Plays recordings as notes, slices or clouds.
-- **Skins.** The drum kits: Velvet, Concrete, Tin, Dust, Clay, Circuit, Deep eight, Club nine, Lo-fi and Hands. Drag a drum up to tighten it, sideways for length, and use two fingers for tone. **Choose sound** puts your own recording on a drum. *Use it when:* the kick and bass sit on top of each other. Tune the kick a little lower or make it shorter.
+- **Skins.** The drum kits. Deep and electronic: Circuit, Deep eight, Club nine, Warehouse, Small machine, Long boom kit, Crunch. Dry and natural: Velvet, Concrete, Tight room, Paper, Soft touch, Clay. Worn and odd: Dust, Lo-fi, Low and slow, Old record kit, Tin, Tin yard. By hand: Hands, Street hands. Drag a drum up to tighten it, sideways for length, and use two fingers for tone. **Choose sound** puts your own recording on a drum. *Use it when:* the kick and bass sit on top of each other. Tune the kick a little lower or make it shorter.
 - **Pipes.** An organ with eight bars to pull. Low bars for weight, high bars for shine.
 - **Swarm.** A cloud of bees, each a bright saw. Up for spread, sideways for width, tap for another bee. For big dance chords.
 - **Breath.** Flutes, reeds and bows. Up to blow harder, right for more edge.
