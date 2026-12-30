@@ -35,7 +35,7 @@ Do this once and the rest of the guide will make sense.
 
 1. Tap **Add track**, then **Drums**. Tap **Beats** along the bottom and pick one. <!--go:kind.drums-->
 2. **Add track**, then the dice beside **Bass**. The dice adds a track with an idea already playing, and it lands on your kick. Don't like it? Tap **Idea** again.
-3. **Add track**, then **Chords**. Tap **Progressions** and choose a set. The bass and tune stay as they are unless you ask them to follow.
+3. **Add track**, then **Chords**. Tap **Progressions** and choose a set, or tap the dice beside it for new chords. The bass and tune stay as they are unless you ask them to follow.
 4. **Add track**, then **Synth tune**. Tap to place steps for the ball, or press **Idea**, then **Sprout** to hear six variations and keep the best.
 5. Slide the **Bright** block beside the instrument up and down while it plays. Now press the red **Record** button and do it again. The movement is in the loop, and you can watch the block move by itself.
 6. Go to **Loops**. Hold a loop, copy it, paste it in column B, then hold that one and tap **Vary**. Do that for each track.
@@ -267,10 +267,15 @@ Each one is suited to certain tracks and appears there first, but you can use th
 The row of chords above every chord instrument is your loop, one box for each bar.
 
 - **Tap a chord** to change it to anything: any root, any type, and how rich it is. **Bar before**, **Next bar** and **Leave this bar empty** let you work along the row. **Drag one onto another** to swap them.
-- **Progressions.** Ready-made sets, sorted by feeling: pop and rock, minor and moody, soul and jazz, blues, dance, dream and film, folk and world. Each says what it does in a few words. **Surprise me** picks one, and **Keep the chords playing now** saves your own. *Use it when:* you have a beat and no idea where to go. Pick by the mood in the description. <!--go:sheet.prog-->
+- **The row of chords.** Above the instrument on every track that plays notes, bass and tunes included. One box for each bar. Tap a box to change that chord, or drag one onto another to swap them.
+- **Progressions.** Over 180 ready-made sets, sorted by feeling: pop and rock, minor and moody, soul and jazz, blues, dance, dream and film, folk and world, hip-hop and lo-fi, gospel and R&B, heavy, and two chords. Each says what it does in a few words. **Surprise me** picks one, **Make one up** writes one nobody has listed, **Change a chord or two** nudges the ones you have, and **Keep the chords playing now** saves your own. A line that is already recorded keeps its rhythm and shape and moves onto the new chords. *Use it when:* you have a beat and no idea where to go. Pick by the mood in the description. <!--go:sheet.prog-->
+- **New chords** (the dice). A new progression with one tap. *Use it when:* the part is good and the chords are tired.
+- **Fit Chords.** Appears when the chords track has moved on and this loop has not. One tap brings the loop onto the same chords. On the chords track itself the same offer reads **Bring** the others **along**.
+- **Each loop has its own chords.** Loop A can go round one progression and loop B another. *Use it when:* you want a chorus that goes somewhere the verse doesn't.
+- **When you tap Idea** (at the bottom of Progressions). **New chords each time** lets an idea bring its own progression while nothing else is playing that it could clash with. **Stay on these** is chosen for you as soon as you pick chords yourself.
 - **Rhythm.** How the chords are played: held, stabs, pulse, Latin, broken or strummed. *Use it when:* the chords are right and the track doesn't move. Change Held to Offbeat and it becomes a dance track. <!--go:sheet.rhythm-->
 - **Voicing.** Colour (plain, 7th, 9th, 11th), spread (close, open, wide, with a bass note) and strum. *Use it when:* the chords sound muddy (try Open) or childish (try 7th). <!--go:sheet.voicing-->
-- **Move other tracks too.** Off: only the chords track changes. On: every other track moves to fit the new chords, in the loop it is on, and the button turns orange as a reminder. Either way, your other loops keep the chords you gave them. *Turn it on when:* the whole song should follow a new progression. *Leave it off when:* you are only trying things out.
+- **Move other tracks too.** On the chords track it starts off: only the chords change. On a bass, tune or any other track it starts on, because a bass that changes alone will clash, and the button is orange and says what else is moving. You can choose either way in Progressions, under **What changes**. Only the loops you are hearing move; your other loops keep the chords you gave them. *Turn it on when:* the whole song should follow a new progression. *Leave it off when:* you are only trying things out.
 
 *In the flow:* if you are starting from chords, write them before bass and tune, because those will follow. If the tune came first, try progressions with Move other tracks off until one flatters it.
 
