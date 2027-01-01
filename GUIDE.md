@@ -213,7 +213,7 @@ The first drum track with a kick is the one everyone follows.
 1. Solo the drums, then add one track at a time until you hear it.
 2. Press **Lock in** on that track.
 3. If it is Gears, check that **In step** is chosen.
-4. If it is a recording, use **Pull words to the beat** (chapter 8).
+4. If it is a recording, use **Sync to the beat** (chapter 8).
 
 ## 6. Every way to play
 
@@ -301,6 +301,14 @@ When the song plays out of the speaker, the mic hears it too. New takes have it 
 
 Tap a take to select it, or drag it to move it. Tap the numbers along the top, or any empty place, to go to that point; playing carries on from there. **All, 1, 2, 3, 4** and **Repeat** work as they do on the Play page.
 
+- **Sync to the beat.** One tap. It finds your words, starts the line on a beat, and keeps it there even if you sped up, slowed down or fell behind as you went. The top row shows what you sang, the bottom row where each word is now. *Use it when:* the take is good but the timing wanders.
+  - **Tap a word** to hear it from there. **Drag a word** that landed in the wrong place and the words after it follow. A word you moved has an orange dot; tap it to let go of it, or use **Forget moved words**.
+  - **½ beat earlier** and **½ beat later** move the whole line, for when all of it landed between the beats.
+  - **Follow** chooses what to sync with: **The beat**, any other track, or another take. With a track, words lean towards the moments it plays. *Try:* sing a line twice, sync the first to the beat, then set the second to follow the first. They come out as one voice doubled.
+  - **Loose** to **Tight** is how exactly each word lands. The drift is taken out either way. *Turn it down when:* it sounds stiff.
+  - **Words land on** 1/4, 1/8 or 1/16. Use 1/16 for fast words or rap.
+  - **Start on** a beat, a bar, or the **Best fit**, which allows a word or two before the beat.
+  - **As sung** lets you compare. **Take it off** goes back to your own timing. **Sync every new take** does this to each recording by itself, once you stop.
 - **Trim.** Shows the whole recording with a handle at each end. **Cut the silence off both ends**, nudge **Earlier** or **Later**, **Hear it**, or **Bring back everything**. Nothing you trim is ever lost. *Use it when:* there is a cough at the start.
 - **Cut.** Scissors: tap a take anywhere and it is cut there. *Use it when:* one word is good and the next is not.
 - **Chop.** Cuts it all at once: **Between the words**, on the beat, or into 2, 4, 8 or 16. Then **Shuffle them**, **Turn every other one around** or **Tighten to the beat**. *Use it when:* you want a stuttering vocal hook. Say one sentence, chop it into 8, shuffle.
@@ -309,7 +317,7 @@ Tap a take to select it, or drag it to move it. Tap the numbers along the top, o
 - **Effects.** Puts effects on this take and no other. Its name on the timeline shows what is on it. Copies of a take get effects of their own, so changing one leaves the other alone. Chapter 9 explains the page. *Try:* Bounce back on **All of Voice**, then Swirl on one take.
 - **Match pitch.** Listens to the take and tells you how far it is from the song's key. **Move the whole take** shifts everything by the same amount. **Tune each note gently** bends notes towards the key and keeps the slides. **Tune each note firmly** snaps them. **As it was sung** takes it off again. *Use it when:* you sang without the music, or brought in a recording from somewhere else. <!--go:do.match-->
 - **Backwards**, **Lower**, **Higher**, **Level**, **Mute**, **Delete.** *Try:* a copy pitched down 12 and turned low, under the lead.
-- **Timing.** **Start on the beat**, nudge by **10 ms**, **Fit** it to whole bars, **Pull words to the beat** with a slider for how firmly, **Match new tempo** after you change speed, and **Original timing** to undo it all. **Shift every new take by** fixes a device that always runs late. *Use it when:* you were a little behind. Start with **Start on the beat**; add Pull words only if you need it.
+- **Timing.** **Start on the beat**, nudge by **10 ms**, **Fit** it to whole bars, **Sync every word** (above), **Match new tempo** after you change speed, and **Original timing** to undo it all. **Shift every new take by** fixes a device that always runs late. *Use it when:* you were a little behind. **Start on the beat** moves the take in one piece; Sync to the beat is for a voice that drifts.
 - **More.** **Thicken it** (like singing it twice), **Turn it into notes** (hears the melody and writes it for an instrument), **Chop, reverse or scratch it** (opens a copy on its own track), **Fades**, and **Save as a sound file**.
 
 **New takes** can be matched for you. Under Match pitch, or in the key page at the top, choose **Leave as sung** (how it starts), **Move to the key**, **Tune gently** or **Tune firmly**. It only ever changes the new take, never the song.
@@ -586,7 +594,7 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 - **…put one effect over all my vocals and another on one of them.** Effects, All of Voice. Then tap the take, Effects, and choose the second one.
 - **…play outside the key.** Any note, under the instrument choices. Only that track changes.
 - **…use a recording that's in another key.** Tap the take, Match pitch, Move the whole take.
-- **…fix my singing.** Clean up, Start on the beat, Match pitch, Squeeze, then a little Room.
+- **…fix my singing.** Clean up, Sync to the beat, Match pitch, Squeeze, then a little Room.
 - **…turn my singing into something else.** Robot, Choir, or Chop into 8 and shuffle.
 - **…write a tune I'm humming.** Menu, Hum or sing a part.
 - **…make a loop that never repeats exactly.** Chance in the lower lane, Marbles with Pegs flip, or Random steps on a dial.
@@ -602,7 +610,7 @@ Rows are tracks. Columns are versions, A to P. Think of a column as a section: A
 - **My other tracks changed when I changed the chords.** Move other tracks too is on (orange). Turn it off.
 - **An effect is on more than I wanted.** Open Effects and look at what is lit after **On**. Remove it there, choose something smaller, and tap it again.
 - **The app closed while I was recording.** Open the song again. The take is saved every few seconds as you sing, so what you had sung so far comes back on the Voice track.
-- **My voice lands late.** Mic and files, Line up the mic. Do it once.
+- **My voice lands late.** Mic and files, Line up the mic. Do it once. For takes you already have, Sync to the beat.
 - **I can hear the song inside my voice take.** Clean up, or headphones next time.
 - **It says the browser won't keep songs.** Private browsing does that. Use Save song file before you leave.
 - **A page shows Try again.** Something on it failed; the rest of the song is fine. **Try again** usually does it. If not, **Undo the last change**, or **Go to Mix** and carry on.
